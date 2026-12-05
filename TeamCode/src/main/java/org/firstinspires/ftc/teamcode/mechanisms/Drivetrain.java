@@ -1,0 +1,31 @@
+package org.firstinspires.ftc.teamcode.mechanisms;
+
+import com.pedropathing.follower.Follower;
+import com.qualcomm.robotcore.hardware.Gamepad;
+
+import org.firstinspires.ftc.teamcode.Robot;
+
+import java.util.function.Supplier;
+
+import dev.nextftc.hardware.actuators.NextMotor;
+import dev.nextftc.robot.Mechanism;
+import dev.nextftc.robot.drive.DriveCommands;
+import dev.nextftc.robot.triggers.CommandGamepad;
+
+public class Drivetrain implements Mechanism {
+    public final NextMotor leftFront = new NextMotor("lf");
+    public final NextMotor leftBack = new NextMotor("lb");
+    public final NextMotor rightFront = new NextMotor("rf");
+    public final NextMotor rightBack = new NextMotor("rb");
+
+    public void startDrive(Gamepad gamepad, Follower follower) {
+        DriveCommands.mecanumDriveFieldCentric(
+                leftFront,
+                rightFront,
+                leftBack,
+                rightBack,
+                gamepad,
+                () -> follower.localizer.pose().heading()
+        ).schedule();
+    }
+}
