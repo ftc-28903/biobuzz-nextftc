@@ -21,6 +21,7 @@ public class MainTeleop extends NextOpMode {
     public void start() {
         robot.drivetrain.startDrive(gamepad1, robot.pedro.follower());
         gp1.leftTrigger().isOver(0.4).toggleOnTrue(robot.intake.runDetect());
+        gp1.cross().toggleOnTrue(robot.shooter.offHold());
     }
 
     @Override

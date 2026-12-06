@@ -1,9 +1,17 @@
 package org.firstinspires.ftc.teamcode;
 
+import static com.pedropathing.ivy.commands.Commands.waitMs;
+import static com.pedropathing.ivy.groups.Groups.parallel;
+import static com.pedropathing.ivy.groups.Groups.sequential;
+
 import androidx.annotation.NonNull;
 
+import com.pedropathing.ivy.Command;
+
+import org.firstinspires.ftc.teamcode.mechanisms.Blocker;
 import org.firstinspires.ftc.teamcode.mechanisms.Drivetrain;
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
+import org.firstinspires.ftc.teamcode.mechanisms.Shooter;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 import java.util.Set;
@@ -16,10 +24,22 @@ public class Robot implements NextRobot {
     public PedroMechanism pedro = new PedroMechanism(Constants::create);
     public Drivetrain drivetrain = new Drivetrain();
     public Intake intake = new Intake();
+    public Shooter shooter = new Shooter();
+    public Blocker blocker = new Blocker();
 
     @NonNull
     @Override
     public Set<Mechanism> getMechanisms() {
-        return Set.of(pedro, drivetrain, intake);
+        return Set.of(pedro, drivetrain, intake, shooter, blocker);
+    }
+
+    public Command shoot() {
+        return parallel(
+                blocker.unblock(),
+                sequential(
+                        waitMs(2000),
+                        intake.run()
+                )
+        );
     }
 }

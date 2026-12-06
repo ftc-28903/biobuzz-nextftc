@@ -11,12 +11,12 @@ import dev.nextftc.robot.Mechanism;
 import dev.nextftc.telemetry.Telemetry;
 
 public class Intake implements Mechanism {
-    public final NextMotor motor = new NextMotor("intake1");
+    private final NextMotor motor = new NextMotor("intake1");
     private final NextColorDistanceSensor colorSensor = new NextColorDistanceSensor("color_sensor");
 
     // panels configurable
     public static double DETECT_THRESHOLD = 50; // dist in mm
-    public static double HOLD_DURATION_SEC = 0.30; // 300 ms
+    public static double HOLD_DURATION_SEC = 0.5;
 
     private final ElapsedTime detectTimer = new ElapsedTime();
     private boolean timingDetection = false;
@@ -60,6 +60,7 @@ public class Intake implements Mechanism {
     public void periodic() {
         Telemetry.log("intake detect", timingDetection);
         Telemetry.log("intake distance", sensorDist);
+        Telemetry.log("intake throttle", motor.getThrottle());
         Telemetry.log("intake current", motor.getCurrent());
     }
 }

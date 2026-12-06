@@ -13,10 +13,10 @@ import dev.nextftc.robot.drive.DriveCommands;
 import dev.nextftc.robot.triggers.CommandGamepad;
 
 public class Drivetrain implements Mechanism {
-    public final NextMotor leftFront = new NextMotor("lf");
-    public final NextMotor leftBack = new NextMotor("lb");
-    public final NextMotor rightFront = new NextMotor("rf");
-    public final NextMotor rightBack = new NextMotor("rb");
+    private final NextMotor leftFront = new NextMotor("lf");
+    private final NextMotor leftBack = new NextMotor("lb");
+    private final NextMotor rightFront = new NextMotor("rf");
+    private final NextMotor rightBack = new NextMotor("rb");
 
     public void startDrive(Gamepad gamepad, Follower follower) {
         DriveCommands.mecanumDriveFieldCentric(
