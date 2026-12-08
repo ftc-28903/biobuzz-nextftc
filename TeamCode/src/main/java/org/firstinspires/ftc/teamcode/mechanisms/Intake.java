@@ -21,7 +21,7 @@ public class Intake implements Mechanism {
     public static double DETECT_THRESHOLD = 80; // dist in mm
     public static double HOLD_DURATION_SEC = 0.5;
 
-    public static double idleThrottle = 0.45;
+    public static double idleThrottle = 0.65;
 
     private final ElapsedTime detectTimer = new ElapsedTime();
     private boolean timingDetection = false;
@@ -71,10 +71,10 @@ public class Intake implements Mechanism {
 
     @Override
     public void periodic() {
-        Telemetry.log("intake detect", timingDetection);
-        Telemetry.log("intake distance", sensorDist);
-        Telemetry.log("intake direction", motor.getDirection());
-        Telemetry.log("intake throttle", motor.getThrottle());
-        Telemetry.log("intake current", motor.getCurrent());
+        Telemetry.log("Intake/TimingDetection", timingDetection);
+        Telemetry.log("Intake/SensorDistance", sensorDist);
+        Telemetry.log("Intake/Direction", motor.getDirection());
+        Telemetry.log("Intake/Throttle", motor.getThrottle());
+        Telemetry.log("Intake/Current", motor.getCurrent());
     }
 }

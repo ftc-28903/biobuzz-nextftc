@@ -22,7 +22,6 @@ public class Blocker implements Mechanism {
 
     @Override
     public void periodic() {
-        servo.setPwmRange(rangeLower,rangeUpper);
-        Telemetry.log("blocker pos", servo.getPosition());
+        Telemetry.log("Blocker/Position", servo.getPosition());
     }
 }

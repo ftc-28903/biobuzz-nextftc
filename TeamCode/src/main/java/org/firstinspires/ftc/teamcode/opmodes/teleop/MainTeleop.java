@@ -8,6 +8,9 @@ import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.mechanisms.Drivetrain;
 
+import dev.nextftc.hardware.lynx.NextLynxModule;
+import dev.nextftc.robot.opmode.BlazeBulkReadHook;
+import dev.nextftc.robot.opmode.BlazeOpMode;
 import dev.nextftc.robot.opmode.BulkReadHook;
 import dev.nextftc.robot.opmode.NextOpMode;
 import dev.nextftc.robot.opmode.NextTeleop;
@@ -19,6 +22,7 @@ public class MainTeleop extends NextOpMode {
     private final Robot robot;
     private CommandGamepad gp1;
     private final TelemetryManager panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
+    private double prevLoop;
     public MainTeleop(Robot robot) {
         super(robot, BulkReadHook.INSTANCE);
         this.robot = robot;
@@ -32,10 +36,13 @@ public class MainTeleop extends NextOpMode {
         gp1.leftTrigger().isOver(0.3).toggleOnTrue(robot.intake.runDetect());
         gp1.cross().toggleOnTrue(robot.shooter.offHold());
         gp1.rightTrigger().isOver(0.3).whileTrue(robot.shoot());
+        prevLoop = System.currentTimeMillis();
     }
 
     @Override
     public void periodic() {
         panelsTelemetry.update();
+        Telemetry.log("MainTeleop/Looptime", System.currentTimeMillis()-prevLoop);
+        prevLoop = System.currentTimeMillis();
     }
 }

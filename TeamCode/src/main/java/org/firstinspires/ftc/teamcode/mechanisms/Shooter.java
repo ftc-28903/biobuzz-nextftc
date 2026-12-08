@@ -47,25 +47,18 @@ public class Shooter implements Mechanism {
 
     @Override
     public void periodic() {
-        motor.getVelocityConstants()
-                .withP(kP)
-                .withI(kI)
-                .withD(kD)
-                .withV(kV)
-                .withS(kS);
-
         if (running) {
             motor.setVelocitySetpoint(Units.RadiansPerSecond.of(veloTarget));
         } else {
             motor.setVelocitySetpoint(Units.RadiansPerSecond.of(0));
         }
 
-        Telemetry.log("shooter velocity (r/s)", motor.getEncoderVelocity());
-        Telemetry.log("shooter target (r/s)", veloTarget);
-        Telemetry.log("shooter running", running);
-        Telemetry.log("shooter current", motor.getCurrent());
-        Telemetry.log("shooter throttle", motor.getThrottle());
-        Telemetry.log("shooter direction", motor.getDirection().toString());
+        Telemetry.log("Shooter/Velocity", motor.getEncoderVelocity());
+        Telemetry.log("Shooter/TargetVelocity", veloTarget);
+        Telemetry.log("Shooter/Running", running);
+        Telemetry.log("Shooter/Current", motor.getCurrent());
+        Telemetry.log("Shooter/Throttle", motor.getThrottle());
+        Telemetry.log("Shooter/Direction", motor.getDirection().toString());
 
         panels.addData("shooter velocity", motor.getEncoderVelocity());
         panels.addData("shooter target", veloTarget);

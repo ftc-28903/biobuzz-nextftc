@@ -18,14 +18,21 @@ public class Drivetrain implements Mechanism {
     private final NextMotor rightFront = new NextMotor("rf");
     private final NextMotor rightBack = new NextMotor("rb");
 
+    public Drivetrain() {
+        leftFront.setDirection(NextMotor.Direction.FORWARD);
+        leftBack.setDirection(NextMotor.Direction.FORWARD);
+        rightFront.setDirection(NextMotor.Direction.REVERSE);
+        rightBack.setDirection(NextMotor.Direction.REVERSE);
+    }
+
     public void startDrive(Gamepad gamepad, Supplier<Double> headingSupplier) {
-        DriveCommands.mecanumDriveFieldCentric(
+        DriveCommands.mecanumDrive(
                 leftFront,
                 rightFront,
                 leftBack,
                 rightBack,
-                gamepad,
-                headingSupplier
+                gamepad
+                //headingSupplier
         ).schedule();
     }
 }
