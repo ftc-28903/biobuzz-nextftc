@@ -6,6 +6,8 @@ import static com.pedropathing.ivy.groups.Groups.sequential;
 
 import androidx.annotation.NonNull;
 
+import com.bylazar.telemetry.PanelsTelemetry;
+import com.bylazar.telemetry.TelemetryManager;
 import com.pedropathing.ivy.Command;
 
 import org.firstinspires.ftc.teamcode.mechanisms.Blocker;
@@ -18,10 +20,11 @@ import java.util.Set;
 
 import dev.nextftc.robot.Mechanism;
 import dev.nextftc.robot.NextRobot;
+import dev.nextftc.telemetry.Telemetry;
 import dev.nextftc.v2.pedro.PedroMechanism;
 
 public class Robot implements NextRobot {
-    public PedroMechanism pedro = new PedroMechanism(Constants::create);
+    //public PedroMechanism pedro = new PedroMechanism(Constants::create);
     public Drivetrain drivetrain = new Drivetrain();
     public Intake intake = new Intake();
     public Shooter shooter = new Shooter();
@@ -30,16 +33,20 @@ public class Robot implements NextRobot {
     @NonNull
     @Override
     public Set<Mechanism> getMechanisms() {
-        return Set.of(pedro, drivetrain, intake, shooter, blocker);
+        return Set.of(/*pedro,*/ drivetrain, intake, shooter, blocker);
     }
 
     public Command shoot() {
-        return parallel(
-                blocker.unblock(),
-                sequential(
-                        waitMs(2000),
-                        intake.run()
+        return sequential(
+                intake.stop(),
+                parallel(
+                        blocker.unblock(),
+                        sequential(
+                                waitMs(200),
+                                intake.run()
+                        )
                 )
-        );
+        )
+                .requiring(intake, blocker);
     }
 }
