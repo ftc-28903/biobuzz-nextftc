@@ -30,6 +30,7 @@ public class MainTeleop extends NextOpMode {
 
     @Override
     public void start() {
+        robot.intake.rumble = () -> gamepad1.rumble(500);
         robot.intake.start().schedule();
         gp1 = new CommandGamepad(gamepad1);
         robot.drivetrain.startDrive(gamepad1, () -> (double) 0);

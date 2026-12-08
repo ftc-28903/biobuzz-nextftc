@@ -17,6 +17,9 @@ public class Intake implements Mechanism {
     private final NextMotor motor = new NextMotor("intake1");
     private final NextDistanceSensor colorSensor = new NextDistanceSensor("color_sensor");
 
+    // SET THIS IN EVERY OPMODE YOU WANT RUMBLE!!!
+    public Runnable rumble = () -> {};
+
     // panels configurable
     public static double DETECT_THRESHOLD = 80; // dist in mm
     public static double HOLD_DURATION_SEC = 0.5;
@@ -26,6 +29,7 @@ public class Intake implements Mechanism {
     private final ElapsedTime detectTimer = new ElapsedTime();
     private boolean timingDetection = false;
     private double sensorDist = 1000;
+    private boolean hasRumbled = false;
 
     public Intake() {
         motor.setDirection(NextMotor.Direction.REVERSE);
@@ -44,9 +48,18 @@ public class Intake implements Mechanism {
                 detectTimer.reset();
                 timingDetection = true;
             }
-            return detectTimer.seconds() >= HOLD_DURATION_SEC;
+            if (detectTimer.seconds() >= HOLD_DURATION_SEC) {
+                if (!hasRumbled) {
+                    hasRumbled = true;
+                    rumble.run();
+                }
+                return true;
+            } else {
+                return false;
+            }
         } else {
             timingDetection = false;
+            hasRumbled = false;
             return false;
         }
     }
@@ -57,7 +70,10 @@ public class Intake implements Mechanism {
 
     public Command run() {
         return infinite(() -> motor.setThrottle(1.0))
-                .setStart(() -> timingDetection = false)
+                .setStart(() -> {
+                    timingDetection = false;
+                    hasRumbled = false;
+                })
                 .setEnd(endCondition -> motor.setThrottle(idleThrottle));
     }
 
