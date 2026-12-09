@@ -14,6 +14,7 @@ import org.firstinspires.ftc.teamcode.mechanisms.Blocker;
 import org.firstinspires.ftc.teamcode.mechanisms.Drivetrain;
 import org.firstinspires.ftc.teamcode.mechanisms.Intake;
 import org.firstinspires.ftc.teamcode.mechanisms.Shooter;
+import org.firstinspires.ftc.teamcode.mechanisms.Webcam;
 import org.firstinspires.ftc.teamcode.pedro.Constants;
 
 import java.util.Set;
@@ -29,11 +30,17 @@ public class Robot implements NextRobot {
     public Intake intake = new Intake();
     public Shooter shooter = new Shooter();
     public Blocker blocker = new Blocker();
+    public Webcam webcam = new Webcam();
 
     @NonNull
     @Override
     public Set<Mechanism> getMechanisms() {
-        return Set.of(/*pedro,*/ drivetrain, intake, shooter, blocker);
+        return Set.of(/*pedro,*/ drivetrain, intake, shooter, blocker, webcam);
+    }
+
+    @Override
+    public void periodic() {
+        //Telemetry.log("FieldPose", new Pose(72 - pose.y(), pose.x() - 72, pose.heading() + Math.PI / 2));
     }
 
     public Command shoot() {

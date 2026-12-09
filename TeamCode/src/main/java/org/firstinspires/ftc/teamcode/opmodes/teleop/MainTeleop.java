@@ -23,13 +23,24 @@ public class MainTeleop extends NextOpMode {
     private CommandGamepad gp1;
     private final TelemetryManager panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
     private double prevLoop;
+    private boolean initRan = false;
     public MainTeleop(Robot robot) {
         super(robot, BulkReadHook.INSTANCE);
         this.robot = robot;
     }
 
     @Override
+    public void disabledPeriodic() {
+        if (!initRan) {
+            robot.webcam.initialize(hardwareMap);
+            initRan = true;
+        }
+        Telemetry.log("MainTeleop/CameraReadyState", robot.webcam.isReady());
+    }
+
+    @Override
     public void start() {
+        robot.webcam.setAprilTagEnabled(true);
         robot.intake.rumble = () -> gamepad1.rumble(500);
         robot.intake.start().schedule();
         gp1 = new CommandGamepad(gamepad1);
@@ -45,5 +56,11 @@ public class MainTeleop extends NextOpMode {
         panelsTelemetry.update();
         Telemetry.log("MainTeleop/Looptime", System.currentTimeMillis()-prevLoop);
         prevLoop = System.currentTimeMillis();
+    }
+
+    @Override
+    public void end() {
+        initRan = false;
+        robot.webcam.close();
     }
 }
