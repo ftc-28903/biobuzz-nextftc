@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.mechanisms;
 
+import static com.pedropathing.ivy.commands.Commands.waitUntil;
+
 import com.bylazar.configurables.annotations.Configurable;
 import com.bylazar.telemetry.PanelsTelemetry;
 import com.bylazar.telemetry.TelemetryManager;
@@ -26,6 +28,7 @@ public class Shooter implements Mechanism {
     public boolean running = true;
 
     public Command offHold() { return infinite(() -> running = false).setEnd(endCondition -> running = true); }
+    public Command waitForSpinUp() { return waitUntil(() -> motor.getEncoderVelocity().getMagnitude() > veloTarget-20); }
 
     public Shooter() {
         motor.setDirection(NextMotor.Direction.REVERSE);

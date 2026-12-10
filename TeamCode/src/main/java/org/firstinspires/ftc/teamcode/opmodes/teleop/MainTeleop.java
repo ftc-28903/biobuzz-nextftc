@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.opmodes.teleop;
 
+import static com.pedropathing.ivy.commands.Commands.instant;
+
 import com.bylazar.telemetry.PanelsTelemetry;
 import com.bylazar.telemetry.TelemetryManager;
 import com.qualcomm.hardware.rev.RevColorSensorV3;
@@ -23,23 +25,21 @@ public class MainTeleop extends NextOpMode {
     private CommandGamepad gp1;
     private final TelemetryManager panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
     private double prevLoop;
-    private boolean initRan = false;
+    private boolean rampToggle = false;
     public MainTeleop(Robot robot) {
         super(robot, BulkReadHook.INSTANCE);
         this.robot = robot;
+        robot.webcam.initialize(hardwareMap);
     }
 
     @Override
     public void disabledPeriodic() {
-        if (!initRan) {
-            robot.webcam.initialize(hardwareMap);
-            initRan = true;
-        }
         Telemetry.log("MainTeleop/CameraReadyState", robot.webcam.isReady());
     }
 
     @Override
     public void start() {
+        robot.ramp.rampUp().schedule();
         robot.webcam.setAprilTagEnabled(true);
         robot.intake.rumble = () -> gamepad1.rumble(500);
         robot.intake.start().schedule();
@@ -48,6 +48,14 @@ public class MainTeleop extends NextOpMode {
         gp1.leftTrigger().isOver(0.3).toggleOnTrue(robot.intake.runDetect());
         gp1.cross().toggleOnTrue(robot.shooter.offHold());
         gp1.rightTrigger().isOver(0.3).whileTrue(robot.shoot());
+        gp1.leftBumper().onTrue(instant(() -> {
+            rampToggle = !rampToggle;
+            if (rampToggle) {
+                robot.ramp.rampDown().schedule();
+            } else {
+                robot.ramp.rampUp().schedule();
+            }
+        }));
         prevLoop = System.currentTimeMillis();
     }
 
@@ -60,7 +68,6 @@ public class MainTeleop extends NextOpMode {
 
     @Override
     public void end() {
-        initRan = false;
         robot.webcam.close();
     }
 }

@@ -77,6 +77,10 @@ public class Intake implements Mechanism {
                 .setEnd(endCondition -> motor.setThrottle(idleThrottle));
     }
 
+    public Command idle() {
+        return instant(() -> motor.setThrottle(idleThrottle));
+    }
+
     public Command stop() {
         return instant(() -> motor.setThrottle(0.0));
     }

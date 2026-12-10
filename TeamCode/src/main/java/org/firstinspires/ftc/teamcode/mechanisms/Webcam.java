@@ -129,6 +129,7 @@ public class Webcam implements Mechanism {
         return visionPortal.getCameraState();
     }
 
+    // regarding pose: to reset it IF ALLIANCE IS BLUE we should mirror it on x and y since we're just using red paths
     public Pose3D getRobotPose() {
         if (aprilTag == null) {
             return null;
