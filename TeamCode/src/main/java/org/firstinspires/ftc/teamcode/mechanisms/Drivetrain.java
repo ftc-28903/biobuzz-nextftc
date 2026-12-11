@@ -32,7 +32,7 @@ public class Drivetrain implements Mechanism {
     // Aim lock tuning
     private static final double HEADING_KP = 1.0;
     private static final double MAX_CORRECTION = 0.5;
-    private static final double SHOOTER_HEADING_OFFSET = 0; // radians; PI if the shooter faces the rear
+    private static final double SHOOTER_HEADING_OFFSET = Math.PI; // radians; PI if the shooter faces the rear
     private static final double FIELD_MID_Y = 141.5 / 2;
 
     private boolean headingLockEnabled = false;

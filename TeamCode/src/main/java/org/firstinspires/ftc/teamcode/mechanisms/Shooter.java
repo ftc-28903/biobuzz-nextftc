@@ -70,7 +70,7 @@ public class Shooter implements Mechanism {
                 targetPose = ConstPoses.farCellPose;
             }
 
-            double shooterOffset = -5.0; // positive is forward
+            double shooterOffset = -3.3; // positive is forward
 
             double heading = pose.heading();
             double shooterX = pose.x() + shooterOffset*Math.cos(heading);
