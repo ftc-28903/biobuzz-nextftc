@@ -30,15 +30,15 @@ public class Robot implements NextRobot {
     public PedroMechanism pedro = new PedroMechanism(Constants::create);
     public Drivetrain drivetrain = new Drivetrain();
     public Intake intake = new Intake();
-    public Shooter shooter = new Shooter();
+    public Shooter shooter = new Shooter(() -> pedro.follower().pose());
     public Blocker blocker = new Blocker();
-    public Webcam webcam = new Webcam();
+    //public Webcam webcam = new Webcam();
     public Ramp ramp = new Ramp();
 
     @NonNull
     @Override
     public Set<Mechanism> getMechanisms() {
-        return Set.of(pedro, drivetrain, intake, shooter, blocker, webcam, ramp);
+        return Set.of(pedro, drivetrain, intake, shooter, blocker, /*webcam,*/ ramp);
     }
 
     @Override

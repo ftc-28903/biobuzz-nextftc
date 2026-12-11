@@ -38,7 +38,7 @@ public class MainTeleop extends NextOpMode {
 
     @Override
     public void disabledPeriodic() {
-        Telemetry.log("MainTeleop/CameraReadyState", robot.webcam.isReady());
+        //Telemetry.log("MainTeleop/CameraReadyState", robot.webcam.isReady());
     }
 
     @Override
@@ -75,6 +75,6 @@ public class MainTeleop extends NextOpMode {
 
     @Override
     public void end() {
-        robot.webcam.close();
+        //robot.webcam.close();
     }
 }
