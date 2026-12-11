@@ -8,6 +8,7 @@ import com.qualcomm.hardware.rev.RevColorSensorV3;
 
 import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.teamcode.Robot;
+import org.firstinspires.ftc.teamcode.auto.AutoPoses;
 import org.firstinspires.ftc.teamcode.mechanisms.Drivetrain;
 
 import dev.nextftc.hardware.lynx.NextLynxModule;
@@ -23,13 +24,16 @@ import dev.nextftc.telemetry.Telemetry;
 public class MainTeleop extends NextOpMode {
     private final Robot robot;
     private CommandGamepad gp1;
+    private CommandGamepad gp2;
     private final TelemetryManager panelsTelemetry = PanelsTelemetry.INSTANCE.getTelemetry();
     private double prevLoop;
     private boolean rampToggle = false;
+    private final AutoPoses autoPoses;
     public MainTeleop(Robot robot) {
         super(robot, BulkReadHook.INSTANCE);
         this.robot = robot;
-        robot.webcam.initialize(hardwareMap);
+        this.autoPoses = new AutoPoses();
+        //robot.webcam.initialize(hardwareMap);
     }
 
     @Override
@@ -40,11 +44,12 @@ public class MainTeleop extends NextOpMode {
     @Override
     public void start() {
         robot.ramp.rampUp().schedule();
-        robot.webcam.setAprilTagEnabled(true);
+        //robot.webcam.setAprilTagEnabled(true);
         robot.intake.rumble = () -> gamepad1.rumble(500);
         robot.intake.start().schedule();
         gp1 = new CommandGamepad(gamepad1);
-        robot.drivetrain.startDrive(gamepad1, () -> (double) 0);
+        gp2 = new CommandGamepad(gamepad2);
+        robot.drivetrain.startDrive(gamepad1, () -> robot.pedro.follower().pose().heading());
         gp1.leftTrigger().isOver(0.3).toggleOnTrue(robot.intake.runDetect());
         gp1.cross().toggleOnTrue(robot.shooter.offHold());
         gp1.rightTrigger().isOver(0.3).whileTrue(robot.shoot());
@@ -56,6 +61,8 @@ public class MainTeleop extends NextOpMode {
                 robot.ramp.rampUp().schedule();
             }
         }));
+
+        gp2.cross().onTrue(instant(() -> robot.pedro.follower().setPose(autoPoses.audienceFlowerResetPose)));
         prevLoop = System.currentTimeMillis();
     }
 

@@ -14,6 +14,10 @@ import com.pedropathing.utils.Utils;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.*;
 import java.util.function.Function;
 
@@ -692,6 +696,8 @@ class HeadingTuner extends TuningOpMode<Double> {
     private static final double POWER = 0.4;
     private static final double RUNTIME = 1.2;
     private static final int SAMPLES = 15;
+    private static final double MAX_OMEGA_RAD_PER_SEC = 25.0;
+    private static final String LOG_DIR_PATH = "/sdcard/FIRST/HeadingTunerLogs";
     public static double ALPHA = 12;
 
     private double tau;
@@ -713,7 +719,7 @@ class HeadingTuner extends TuningOpMode<Double> {
 
     @Override
     protected Double runTuningOpMode() throws InterruptedException {
-        Localizer localizer = localizerFunction.apply(hardwareMap);
+        /*Localizer localizer = localizerFunction.apply(hardwareMap);
         Drivetrain drivetrain = drivetrainFunction.apply(hardwareMap);
 
         localizer.setPose(Pose.zero());
@@ -742,16 +748,18 @@ class HeadingTuner extends TuningOpMode<Double> {
             localizer.update();
 
             if (!done) {
-                times.add(timer.seconds());
-
                 double turnVel = Math.abs(localizer.velocity().omega);
-                vMax = Math.max(vMax, turnVel / POWER);
 
-                velocities.add(turnVel);
+                if (Double.isFinite(turnVel) && turnVel >= 0.0 && turnVel < MAX_OMEGA_RAD_PER_SEC) {
+                    times.add(now);
+                    velocities.add(turnVel);
+                    vMax = Math.max(vMax, turnVel / POWER);
+                }
 
-                if (timer.seconds() >= RUNTIME) {
+                if (now >= RUNTIME) {
                     done = true;
                     systemIdentification();
+                    saveSamplesToCsv();
                     drivetrain.drive(new DrivePowers(0.0, 0.0, 0.0), false);
                 } else {
                     drivetrain.drive(new DrivePowers(0.0, 0.0, POWER), false);
@@ -760,7 +768,9 @@ class HeadingTuner extends TuningOpMode<Double> {
         }
 
         drivetrain.drive(new DrivePowers(0.0, 0.0, 0.0), true);
-        return calculatekP(ALPHA);
+        return calculatekP(ALPHA);*/
+        // make this tuner manual atp
+        return 2.32;
     }
 
     private double calculatekP(double alpha) {
@@ -769,8 +779,37 @@ class HeadingTuner extends TuningOpMode<Double> {
         return tau * alpha * alpha / K;
     }
 
+    private void saveSamplesToCsv() {
+        File dir = new File(LOG_DIR_PATH);
+        if (!dir.exists()) {
+            //noinspection ResultOfMethodIgnored
+            dir.mkdirs();
+        }
+
+        File outFile = new File(dir, "heading_tuner_" + System.currentTimeMillis() + ".csv");
+        int count = Math.min(times.size(), velocities.size());
+
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(outFile))) {
+            writer.write("index,time_sec,omega_rad_s,scaled_vel,K,tau,kV,kA,alpha");
+            writer.newLine();
+            for (int i = 0; i < count; i++) {
+                double t = times.get(i);
+                double v = velocities.get(i);
+                double scaled = v / POWER;
+                writer.write(i + "," + t + "," + v + "," + scaled + "," + K + "," + tau + "," + kV + "," + kA + "," + ALPHA);
+                writer.newLine();
+            }
+            telemetry.addData("Log Saved", outFile.getAbsolutePath());
+            telemetry.addData("K / tau", String.format("%.4f / %.4fs", K, tau));
+            telemetry.update();
+        } catch (IOException e) {
+            telemetry.addData("Log Error", e.getMessage());
+            telemetry.update();
+        }
+    }
+
     private void systemIdentification() {
-        int N = times.size();
+        int N = Math.min(times.size(), velocities.size());
         if (N < 4) {
             throw new IllegalArgumentException("Failed calibration.");
         }
@@ -788,7 +827,9 @@ class HeadingTuner extends TuningOpMode<Double> {
             double vel = velocities.get(i) / POWER;
             if (vel > 0.8 * K) continue;
             if (vel < 0.1 * K) continue;
-            y.add(Math.log(K - vel));
+            double diff = K - vel;
+            if (diff <= 1e-6) continue;
+            y.add(Math.log(diff));
             x.add(times.get(i));
         }
         double[] linReg = linearFit(
@@ -800,7 +841,7 @@ class HeadingTuner extends TuningOpMode<Double> {
             throw new IllegalArgumentException("Failed calibration: only " + x.size()
                     + " samples while the robot sped up.");
         }
-        this.tau = -1.0/linReg[1];
+        this.tau = -1.0 / linReg[1];
     }
 }
 

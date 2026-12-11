@@ -27,13 +27,13 @@ public class Drivetrain implements Mechanism {
     }
 
     public void startDrive(Gamepad gamepad, Supplier<Double> headingSupplier) {
-        DriveCommands.mecanumDrive(
+        DriveCommands.mecanumDriveFieldCentric(
                 leftFront,
                 rightFront,
                 leftBack,
                 rightBack,
-                gamepad
-                //headingSupplier
+                gamepad,
+                headingSupplier
         ).schedule();
     }
 }

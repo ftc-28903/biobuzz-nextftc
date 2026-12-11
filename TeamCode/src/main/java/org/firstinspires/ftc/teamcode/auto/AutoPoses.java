@@ -9,11 +9,6 @@ import com.pedropathing.paths.Path;
 public class AutoPoses {
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
-    // POSES ARE FOR RED BY DEFAULT!!!
-    public AutoPoses() {
-
-    }
-
     public final Pose start = poseFactory.of(55.1112, 8.9334, 270);
     public final Pose shootPoseAudience = poseFactory.of(58, 13.5, 270);
     public final Pose audienceFlowerPose = poseFactory.of(13, 46.5, 180);
@@ -25,6 +20,7 @@ public class AutoPoses {
     public final Pose farFlowerControl1 = poseFactory.of(48.3624, 103.8143, 0);
     public final Pose farFlowerToShootControl = poseFactory.of(48.7174, 100.9575, 0);
     public final Pose parkPose = poseFactory.of(11, 122, 90);
+    public final Pose audienceFlowerResetPose = poseFactory.of(8,34,180);
 
     public Path startToShootAudience() {
         return Paths.line(start, shootPoseAudience).linear(start, shootPoseAudience);
