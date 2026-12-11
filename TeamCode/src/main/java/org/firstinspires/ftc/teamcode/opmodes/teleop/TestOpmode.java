@@ -9,7 +9,6 @@ import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 
 @TeleOp(name = "LF Encoder Test", group = "Test")
 public class TestOpmode extends LinearOpMode {
-
     private IMU lf;
 
     @Override

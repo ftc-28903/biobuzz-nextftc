@@ -64,6 +64,7 @@ public class MainTeleop extends NextOpMode {
         }));
 
         gp2.cross().onTrue(instant(() -> robot.pedro.follower().setPose(autoPoses.audienceFlowerResetPose)));
+        gp2.leftBumper().toggleOnTrue(robot.shooter.overrideHold());
         prevLoop = System.currentTimeMillis();
     }
 

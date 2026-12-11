@@ -39,6 +39,7 @@ public class Shooter implements Mechanism {
     public boolean running = true;
 
     public Command offHold() { return infinite(() -> running = false).setEnd(endCondition -> running = true); }
+    public Command overrideHold() { return infinite(() -> manualOverride = true).setEnd(endCondition -> manualOverride = false); }
     public Command waitForSpinUp() { return waitUntil(() -> motor.getEncoderVelocity().getMagnitude() > veloTarget-20); }
 
     public Shooter(Supplier<Pose> poseSupplier) {
@@ -110,6 +111,8 @@ public class Shooter implements Mechanism {
         Telemetry.log("Shooter/Current", motor.getCurrent());
         Telemetry.log("Shooter/Throttle", motor.getThrottle());
         Telemetry.log("Shooter/Direction", motor.getDirection().toString());
+        Telemetry.log("Shooter/ManualOverride", manualOverride);
+        Telemetry.log("Shooter/ManualDistance", manualDistanceBool);
 
         panels.addData("shooter velocity", motor.getEncoderVelocity());
         panels.addData("shooter target", veloTarget);
