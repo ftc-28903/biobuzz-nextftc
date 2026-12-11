@@ -8,6 +8,7 @@ import com.bylazar.telemetry.TelemetryManager;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.math.Pose;
 
+import org.firstinspires.ftc.teamcode.auto.ConstPoses;
 import org.firstinspires.ftc.teamcode.utils.ShooterCurve;
 
 import java.util.function.Supplier;
@@ -64,10 +65,9 @@ public class Shooter implements Mechanism {
         Pose pose = poseSupplier.get();
         if (pose != null) {
             Telemetry.log("Shooter/PoseValid", true);
-            double targetX = 58.00;
-            double targetY = 57.38;
+            Pose targetPose = ConstPoses.audienceCellPose;
             if (pose.y() > 141.5/2) {
-                targetY = 84.12;
+                targetPose = ConstPoses.farCellPose;
             }
 
             double shooterOffset = -5.0; // positive is forward
@@ -77,8 +77,8 @@ public class Shooter implements Mechanism {
             double shooterY = pose.y() + shooterOffset*Math.sin(heading);
 
             double distance = Math.hypot(
-                    targetX - shooterX,
-                    targetY - shooterY
+                    targetPose.x() - shooterX,
+                    targetPose.y() - shooterY
             );
             if (manualDistanceBool) {
                 distance = manualDistance;
@@ -88,8 +88,8 @@ public class Shooter implements Mechanism {
             Telemetry.log("Shooter/Distance", distance);
             Telemetry.log("Shooter/RobotX", pose.x());
             Telemetry.log("Shooter/RobotY", pose.y());
-            Telemetry.log("Shooter/TargetX", targetX);
-            Telemetry.log("Shooter/TargetY", targetY);
+            Telemetry.log("Shooter/TargetX", targetPose.x());
+            Telemetry.log("Shooter/TargetY", targetPose.y());
         } else {
             Telemetry.log("Shooter/PoseValid", false);
         }

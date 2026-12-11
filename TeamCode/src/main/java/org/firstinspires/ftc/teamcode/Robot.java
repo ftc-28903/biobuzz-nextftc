@@ -28,7 +28,7 @@ import dev.nextftc.v2.pedro.PedroMechanism;
 
 public class Robot implements NextRobot {
     public PedroMechanism pedro = new PedroMechanism(Constants::create);
-    public Drivetrain drivetrain = new Drivetrain();
+    public Drivetrain drivetrain = new Drivetrain(() -> pedro.follower().pose());
     public Intake intake = new Intake();
     public Shooter shooter = new Shooter(() -> pedro.follower().pose());
     public Blocker blocker = new Blocker();

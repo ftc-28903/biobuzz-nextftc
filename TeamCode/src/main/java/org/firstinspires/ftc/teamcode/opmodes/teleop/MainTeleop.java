@@ -49,8 +49,9 @@ public class MainTeleop extends NextOpMode {
         robot.intake.start().schedule();
         gp1 = new CommandGamepad(gamepad1);
         gp2 = new CommandGamepad(gamepad2);
-        robot.drivetrain.startDrive(gamepad1, () -> robot.pedro.follower().pose().heading());
+        robot.drivetrain.startDrive(gamepad1);
         gp1.leftTrigger().isOver(0.3).toggleOnTrue(robot.intake.runDetect());
+        gp1.circle().whileTrue(robot.drivetrain.headingLock());
         gp1.cross().toggleOnTrue(robot.shooter.offHold());
         gp1.rightTrigger().isOver(0.3).whileTrue(robot.shoot());
         gp1.leftBumper().onTrue(instant(() -> {
