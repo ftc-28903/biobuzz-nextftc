@@ -18,7 +18,7 @@ public class RedAuto extends NextOpMode {
 
     public RedAuto(Robot robot) {
         super(robot, BulkReadHook.INSTANCE);
-        AutoStorage.allianceColor = AllianceColor.BLUE;
+        AutoStorage.allianceColor = AllianceColor.RED;
         this.robot = robot;
         this.autoPoses = new AutoPoses();
         this.autoCommands = new AutoCommands(robot, autoPoses, robot.pedro.follower());
