@@ -36,6 +36,7 @@ public class Drivetrain implements Mechanism {
     private static final double FIELD_MID_Y = 141.5 / 2;
 
     private boolean headingLockEnabled = false;
+    private boolean robotCentricEnabled = false;
 
     public Drivetrain(Supplier<Pose> poseSupplier) {
         this.poseSupplier = poseSupplier;
@@ -62,15 +63,25 @@ public class Drivetrain implements Mechanism {
 
             double heading = pose.heading();
 
-            // Field-centric translation
+            // Joystick translation
             double rawY = gamepad.left_stick_x;
             double rawX = gamepad.left_stick_y;
 
-            double c = cos(-heading);
-            double sinH = sin(-heading);
+            double x;
+            double y;
 
-            double x = rawX * sinH + rawY * c;
-            double y = rawX * c - rawY * sinH;
+            if (robotCentricEnabled) {
+                // Robot-centric
+                x = rawY;
+                y = rawX;
+            } else {
+                // Field-centric
+                double c = cos(-heading);
+                double sinH = sin(-heading);
+
+                x = rawX * sinH + rawY * c;
+                y = rawX * c - rawY * sinH;
+            }
 
             // Manual rotation
             double turn = gamepad.right_stick_x;
@@ -104,6 +115,11 @@ public class Drivetrain implements Mechanism {
     public Command headingLock() {
         return infinite(() -> headingLockEnabled = true)
                 .setEnd((endCondition) -> headingLockEnabled = false);
+    }
+
+    public Command robotCentric() {
+        return infinite(() -> robotCentricEnabled = true)
+                .setEnd((endCondition) -> robotCentricEnabled = false);
     }
 
     private void applyDrive(double x, double y, double rotation) {
