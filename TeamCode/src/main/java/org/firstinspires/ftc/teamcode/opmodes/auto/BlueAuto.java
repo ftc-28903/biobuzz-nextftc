@@ -26,7 +26,7 @@ public class BlueAuto extends NextOpMode {
 
     @Override
     public void start() {
-        robot.pedro.follower().setPose(autoPoses.start);
+        robot.pedro.follower().setPose(autoPoses.startAudience);
         autoCommands.twoTipAuto().schedule();
     }
 }

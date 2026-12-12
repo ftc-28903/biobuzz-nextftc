@@ -24,6 +24,21 @@ public class AutoCommands {
         this.follower = follower;
     }
 
+    public Command oneTipAuto() {
+        return sequential(
+                follow(follower, autoPoses.startToShootAudience()),
+                robot.shooter.waitForSpinUp(),
+                robot.shoot().raceWith(waitMs(shootDelay)),
+                follow(follower, autoPoses.shootAudienceToParkClose())
+        );
+    }
+
+    public Command farParkAuto() {
+        return sequential(
+            follow(follower, autoPoses.startFarToFarPark())
+        );
+    }
+
     public Command twoTipAuto() {
         return sequential(
                 follow(follower, autoPoses.startToShootAudience()),
