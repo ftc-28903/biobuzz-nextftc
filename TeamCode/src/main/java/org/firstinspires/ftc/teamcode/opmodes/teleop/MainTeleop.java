@@ -4,16 +4,10 @@ import static com.pedropathing.ivy.commands.Commands.instant;
 
 import com.bylazar.telemetry.PanelsTelemetry;
 import com.bylazar.telemetry.TelemetryManager;
-import com.qualcomm.hardware.rev.RevColorSensorV3;
 
-import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 import org.firstinspires.ftc.teamcode.Robot;
 import org.firstinspires.ftc.teamcode.auto.AutoPoses;
-import org.firstinspires.ftc.teamcode.mechanisms.Drivetrain;
 
-import dev.nextftc.hardware.lynx.NextLynxModule;
-import dev.nextftc.robot.opmode.BlazeBulkReadHook;
-import dev.nextftc.robot.opmode.BlazeOpMode;
 import dev.nextftc.robot.opmode.BulkReadHook;
 import dev.nextftc.robot.opmode.NextOpMode;
 import dev.nextftc.robot.opmode.NextTeleop;
@@ -51,7 +45,7 @@ public class MainTeleop extends NextOpMode {
         gp2 = new CommandGamepad(gamepad2);
         robot.drivetrain.startDrive(gamepad1);
         gp1.leftTrigger().isOver(0.3).toggleOnTrue(robot.intake.runDetect());
-        gp1.circle().whileTrue(robot.drivetrain.headingLock());
+        gp1.circle().whileTrue(robot.drivetrain.headingLockHold());
         gp1.cross().toggleOnTrue(robot.shooter.offHold());
         gp1.rightTrigger().isOver(0.3).whileTrue(robot.shoot());
         gp1.leftBumper().onTrue(instant(() -> {
